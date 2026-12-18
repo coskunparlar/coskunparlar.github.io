@@ -385,7 +385,6 @@
 <nav class="sidebar-nav" id="sidebar-nav">
 <a data-target="what-i-do" href="#what-i-do"><span id="nav-1">Ne Yapıyorum</span></a>
 <a data-target="experience" href="#experience"><span id="nav-2">Deneyim</span></a>
-<a class="external-link" href="topology.html"><span id="nav-3">Topoloji</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
 <a class="external-link" href="parlarfx/"><span id="nav-parlarfx">ParlarFX</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
 <a class="external-link" href="notes.html"><span id="nav-4">Teknik Notlar</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
 <a data-target="education" href="#education"><span id="nav-5">Eğitim</span></a>
@@ -646,8 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ],
         "connectTitle": "Bağlantılar",
         "connectLine": "",
-        "notesLinkText": "Teknik Notlar",
-        "topologyLinkText": "Topoloji"
+        "notesLinkText": "Teknik Notlar"
     },
     "en": {
         "langBtn": "TR",
@@ -848,8 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ],
         "connectTitle": "Connect",
         "connectLine": "",
-        "notesLinkText": "Technical Notes",
-        "topologyLinkText": "Topology"
+        "notesLinkText": "Technical Notes"
     }
 };
 
@@ -872,7 +869,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebarBio: document.getElementById('sidebar-bio'),
     nav1: document.getElementById('nav-1'),
     nav2: document.getElementById('nav-2'),
-    nav3: document.getElementById('nav-3'),
     nav4: document.getElementById('nav-4'),
     nav5: document.getElementById('nav-5'),
     nav6: document.getElementById('nav-6'),
@@ -1010,7 +1006,6 @@ document.addEventListener('DOMContentLoaded', () => {
     els.sidebarBio.textContent = d.sidebarBio;
     els.nav1.textContent = d.navLabels[0];
     els.nav2.textContent = d.navLabels[1];
-    els.nav3.textContent = d.topologyLinkText;
     els.nav4.textContent = d.notesLinkText;
     els.nav5.textContent = d.navLabels[2];
     els.nav6.textContent = d.navLabels[3];
@@ -1126,7 +1121,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }});
       cmds.push({ label:'LinkedIn', icon:'link', tag:'↗', action:()=>{ window.open('https://www.linkedin.com/in/coskun-parlar-3490c/', '_blank', 'noopener'); }});
       cmds.push({ label:'GitHub', icon:'link', tag:'↗', action:()=>{ window.open('https://github.com/coskunparlar', '_blank', 'noopener'); }});
-      cmds.push({ label: currentLang==='tr' ? 'Topoloji' : 'Topology', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'topology.html'; }});
       cmds.push({ label: 'ParlarFX', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'parlarfx/'; }});
       cmds.push({ label: currentLang==='tr' ? 'Teknik Notlar' : 'Technical Notes', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'notes.html'; }});
       cmds.push({ label: currentLang==='tr' ? 'PDF olarak yazdır' : 'Print as PDF', icon:'print', tag: MOD + 'P', action: handlePrint });
