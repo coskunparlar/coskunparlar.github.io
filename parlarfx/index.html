@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10151e" />
+    <meta name="application-version" content="0.3.5" />
+    <title>ParlarFX · Simülasyon</title>
+    <script>
+      try { if (localStorage.getItem("parlarfx.theme")==="light") document.documentElement.dataset.theme="light"; } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="brand/px.svg" />
+    <link rel="preload" as="image" href="brand/parlarfx-vertical.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="operations.css" />
+    <link rel="stylesheet" href="network.css" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <header inert>
+      <a
+        class="brand"
+        href="../"
+        aria-label="ParlarFX · Portföye dön"
+        title="Portföye dön"
+      >
+        <picture>
+          <source media="(max-width: 800px)" srcset="brand/px.svg" />
+          <img src="brand/parlarfx.png" alt="ParlarFX" />
+        </picture>
+      </a>
+      <nav>
+        <button data-action="terminal" class="active" id="termNav">
+          <i data-i="chart"></i>Terminal</button
+        ><button data-action="ops" id="opsNav">
+          <i data-i="ops"></i>Operasyonlar
+        </button>
+      </nav>
+      <div class="righthead">
+        <div class="clock"><span id="time"></span> TSİ</div>
+        <button id="theme" class="icon" data-action="theme" aria-label="Açık temaya geç"></button>
+        <button class="preview" data-action="info">Simülasyon</button
+        ><button id="connection" data-action="connection"></button
+        ><span class="vline"></span
+        ><button class="user" data-action="account">
+          <i data-i="user"></i><span>Demo Hesap</span><i data-i="down"></i>
+        </button>
+      </div>
+    </header>
+    <main id="terminal" inert>
+      <div class="upper">
+        <section class="workspace">
+          <div id="charttools"></div>
+          <div class="plotarea">
+            <aside id="drawtools"></aside>
+            <div class="plot" id="plot">
+              <canvas id="chart" aria-label="Sembol fiyat grafiği"></canvas>
+              <div class="ohlc" id="ohlc"></div>
+              <div id="quick"></div>
+              <div id="plotmessage"></div>
+              <div class="zoom" id="zoom"></div>
+            </div>
+          </div>
+        </section>
+        <section class="watch" id="watch">
+          <div class="watchhead">
+            <h2>Piyasa İzleme</h2>
+            <button data-action="search" aria-label="Sembol ara">
+              <i data-i="search"></i></button
+            ><button data-action="stars" id="stars" aria-label="Favoriler">
+              <i data-i="star"></i></button
+            ><button class="mobileonly" data-action="watch" aria-label="Kapat">
+              <i data-i="x"></i>
+            </button>
+          </div>
+          <div id="filter"></div>
+          <div class="symbols wh">
+            <span>Sembol</span><span>Satış</span><span>Alış</span
+            ><span>Makas</span>
+          </div>
+          <div id="quotes"></div>
+        </section>
+      </div>
+      <section id="book" class="book"></section>
+    </main>
+    <main id="operations" hidden inert></main>
+    <div id="menu" hidden></div>
+    <dialog id="modal"></dialog>
+    <div id="hint" role="status" hidden></div>
+    <div id="boot" role="status">
+      <div class="splash-art">
+        <img
+          src="brand/parlarfx-vertical.webp"
+          alt="ParlarFX"
+          width="524"
+          height="516"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="boot-progress">
+        <div class="load-line" aria-hidden="true"><span id="bootFill"></span></div>
+        <div class="boot-state"><span id="bootText">İşlem motoru yükleniyor…</span>
+          <span id="bootTime" aria-hidden="true">0,0 sn</span>
+        </div>
+      </div>
+      <button class="secondary" id="retry" hidden>Yenile</button>
+    </div>
+    <script type="module" src="boot.js"></script>
+    <script defer src="vendor/signalr.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

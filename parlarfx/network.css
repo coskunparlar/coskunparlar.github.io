@@ -1,0 +1,534 @@
+/* The rail, moving band and bright head run on the SAME path.
+   An order travels against the quote stream on its own channel. */
+.op-topology {
+  --quote-line: #21e3ba;
+  --order-line: #ffbc50;
+  --history-line: #68afff;
+  --spare-line: #647893;
+  --quiet-line: #455365;
+  --net-card: #151f2e;
+  --net-stroke: #344960;
+  --net-lamp: #edfffb;
+  --access-bg: #0f2b3e;
+}
+#operations .op-topology .op-map {
+  height: clamp(490px, calc(100dvh - var(--head) - 365px), 830px);
+}
+#operations .op-expanded .op-map {
+  height: max(510px, calc(100dvh - 283px));
+}
+.op-topology .ophead {
+  flex-wrap: wrap;
+}
+#operations .ophead button[data-action="motion"] {
+  width: auto;
+  gap: 7px;
+  padding: 7px 11px;
+  font-size: 0.82rem;
+}
+.net-key,
+.net-key span,
+.net-caption,
+.net-caption > span,
+.net-dc,
+.net-service,
+.net-sync,
+.net-endpoints {
+  display: flex;
+  align-items: center;
+}
+.net-key {
+  gap: clamp(12px, 1.7vw, 32px);
+  margin-right: 1.2vw;
+  color: var(--mut);
+}
+.net-key span {
+  font-size: 0.83rem;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.net-key span:before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--quote-line);
+}
+.net-key span:nth-child(2):before {
+  background: var(--order-line);
+}
+.net-key span:nth-child(3):before {
+  background: var(--history-line);
+}
+.net-key span:nth-child(4):before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--spare-line) 0 5px,
+    transparent 5px 9px
+  );
+}
+.net-line {
+  color: var(--quote-line);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --speed: 0.62s;
+}
+.net-line.order {
+  color: var(--order-line);
+  --speed: 0.87s;
+}
+.net-line.history {
+  color: var(--history-line);
+  --speed: 1.12s;
+}
+.net-line path {
+  vector-effect: non-scaling-stroke;
+}
+.net-rail {
+  stroke-width: 3.6;
+  opacity: 0.31;
+}
+.net-runner,
+.net-head {
+  display: none;
+}
+.net-line.active .net-runner,
+.net-line.active .net-head {
+  display: block;
+  stroke-dasharray: 12 18;
+  stroke-width: 3.5;
+  animation: net-forward var(--speed) linear infinite;
+}
+.net-line.active .net-head {
+  stroke: var(--net-lamp);
+  stroke-width: 2.6;
+  stroke-dasharray: 2 28;
+  animation-name: net-tip;
+}
+.net-line.quotes.active[data-ticks="0"] .net-runner,
+.net-line.quotes.active[data-ticks="0"] .net-head {
+  animation-play-state: paused;
+  opacity: 0;
+}
+.net-line.active.order .net-runner {
+  animation-direction: reverse;
+}
+.net-line.active.order .net-head {
+  animation-name: net-back;
+}
+.net-arrow {
+  stroke-width: 2.2;
+}
+.net-line circle {
+  fill: var(--net-card);
+  stroke-width: 1.6;
+}
+.net-line.standby {
+  color: var(--spare-line);
+}
+.net-line.down {
+  color: var(--quiet-line);
+}
+.net-line:not(.active) .net-rail {
+  opacity: 0.8;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.net-line:not(.active) .net-arrow {
+  display: none;
+}
+@keyframes net-forward {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+@keyframes net-tip {
+  from {
+    stroke-dashoffset: -10;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes net-back {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 30;
+  }
+}
+.motion-paused .net-line.active path,
+.motion-paused .net-sync::before,
+.motion-paused .net-sync::after {
+  animation-play-state: paused !important;
+}
+.net-site,
+.net-sync {
+  position: absolute;
+}
+.net-site {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  background: var(--net-card);
+  border: 1px solid var(--net-stroke);
+  border-radius: 12px;
+  padding: 0 1.05%;
+  font-size: clamp(0.83rem, 1vw, 1.12rem);
+}
+.net-site.serving {
+  border-color: color-mix(in srgb, var(--up) 45%, var(--net-stroke));
+}
+.net-dc,
+.net-service {
+  gap: 8px;
+  min-width: 0;
+}
+.net-dc b {
+  font-size: clamp(0.92rem, 1.16vw, 1.2rem);
+}
+.net-dc small {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 0.8rem;
+}
+.net-dc .op-tile {
+  width: clamp(26px, 2.35vw, 40px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.serving .op-tile {
+  --tint: var(--up);
+  --tbg: color-mix(in srgb, var(--up) 12%, transparent);
+}
+.net-service {
+  border-top: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.net-service strong {
+  font-size: 0.79rem;
+  color: var(--mut);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mut) 10%, transparent);
+  padding: 4px 7px;
+}
+.net-service.active strong {
+  color: var(--up);
+  background: color-mix(in srgb, var(--up) 12%, transparent);
+}
+.net-service.down strong {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.net-sync {
+  justify-content: center;
+  gap: 6px;
+  color: var(--mut);
+  font-size: 0.77rem;
+}
+.net-sync .op-icon {
+  width: 15px;
+}
+.net-sync:before,
+.net-sync:after {
+  content: "";
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  left: 15%;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--spare-line) 0 4px,
+    transparent 4px 9px
+  );
+  background-size: 100% 9px;
+}
+.net-sync:after {
+  left: auto;
+  right: 15%;
+}
+.net-sync.on:before,
+.net-sync.on:after {
+  animation: replicate 0.8s linear infinite;
+}
+.net-sync.on:after {
+  animation-direction: reverse;
+}
+@keyframes replicate {
+  to {
+    background-position: 0 18px;
+  }
+}
+.net-access,
+.net-terminal {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.net-access {
+  background: var(--access-bg);
+  border-color: color-mix(in srgb, var(--history-line) 45%, var(--net-stroke));
+  gap: 5%;
+}
+.net-access .op-tile {
+  --tint: var(--history-line);
+  --tbg: color-mix(in srgb, var(--history-line) 14%, transparent);
+}
+.net-endpoints {
+  width: 82%;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--net-stroke);
+  padding-top: 7%;
+  color: var(--mut);
+  font-size: 0.79rem;
+}
+.net-endpoints span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--up);
+}
+.net-terminal {
+  gap: 5%;
+}
+.net-terminal .op-status,
+.net-terminal small,
+.net-access small {
+  font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+}
+.net-terminal .op-tile {
+  --tint: var(--blue);
+}
+.net-caption {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 2.4vw;
+  color: var(--mut);
+  font-size: 0.84rem;
+  min-height: 34px;
+  padding-top: 10px;
+}
+.net-caption > span {
+  gap: 8px;
+}
+.net-caption i {
+  font-style: normal;
+  color: var(--order-line);
+  font-weight: 700;
+}
+.net-caption div:last-child {
+  color: var(--history-line);
+}
+.net-caption svg {
+  color: var(--mut);
+  width: 16px;
+}
+.transfer {
+  grid-column: 1/-1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  --accent: var(--gold);
+}
+.transfer.history {
+  --accent: var(--blue);
+}
+.transfer-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--accent);
+  font-size: 0.83rem;
+}
+.transfer-label strong {
+  font-size: inherit;
+}
+.transfer .transfer-label span {
+  color: var(--accent);
+  margin: 0;
+  font-size: inherit;
+}
+.transfer-track {
+  background: color-mix(in srgb, var(--accent) 15%, var(--edge));
+  overflow: hidden;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+.transfer-track > div {
+  height: 5px;
+  background: var(--accent);
+  transition: width 0.26s linear;
+  border-radius: inherit;
+}
+.op-topology > .transfer {
+  margin: 10px auto 0;
+  max-width: 900px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-line.active .net-runner {
+    animation-duration: 2s;
+  }
+  .net-line.active .net-head {
+    display: none;
+  }
+  .net-sync.on:before,
+  .net-sync.on:after {
+    animation: none;
+  }
+}
+@media (max-width: 1130px) {
+  .net-sync:before {
+    left: 9%;
+  }
+  .net-sync:after {
+    right: 9%;
+  }
+  .op-gw .op-status,
+  .op-node.net-terminal .op-status,
+  .op-gw small {
+    font-size: 0.75rem;
+  }
+  .op-node.net-access b {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 960px) {
+  #operations .op-topology .op-map.is-compact {
+    height: 890px;
+    max-width: 570px;
+    margin: auto;
+  }
+  .net-site {
+    padding: 0 2%;
+  }
+  .net-sync > span,
+  .net-sync svg,
+  .net-sync:before,
+  .net-sync:after {
+    display: none;
+  }
+  .net-sync {
+    border-block: 2px dotted var(--spare-line);
+    height: 40px !important;
+    margin-top: 35px;
+  }
+  .op-map.is-compact .op-node.net-access,
+  .op-map.is-compact .op-node.net-terminal {
+    display: grid;
+    align-content: center;
+    grid-template-columns: auto auto;
+    justify-items: start;
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  .op-node.net-access .op-tile,
+  .op-node.net-terminal .op-tile {
+    grid-row: 1/3;
+    grid-column: 1;
+  }
+  .net-endpoints,
+  .net-terminal small {
+    display: none;
+  }
+  .net-key {
+    gap: 12px;
+    margin-right: 0;
+  }
+  .net-key span {
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+  .net-key span:before {
+    width: 16px;
+  }
+  .net-caption {
+    max-width: 570px;
+    margin: auto;
+  }
+}
+@media (max-width: 790px) {
+  #operations .op-topology .ophead {
+    min-height: 92px;
+    padding: 12px 0;
+  }
+  .net-key {
+    order: 5;
+    flex-basis: 100%;
+    justify-content: space-between;
+    margin: auto;
+    max-width: 560px;
+  }
+}
+@media (max-width: 485px) {
+  .net-service .full-server {
+    display: none;
+  }
+  .net-dc {
+    gap: 6px;
+  }
+  .net-dc b {
+    font-size: 0.85rem;
+  }
+  .net-caption {
+    font-size: 0.78rem;
+    gap: 6px 11px;
+  }
+  .net-caption div:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .net-key {
+    gap: 5px;
+  }
+  .net-site {
+    padding: 0 2.45%;
+  }
+  .net-service strong {
+    font-size: 0.76rem;
+  }
+  .transfer-label {
+    font-size: 0.78rem;
+  }
+  #operations .ophead button[data-action="motion"] {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 389px) {
+  .net-dc .op-tile,
+  .net-key span:before,
+  .op-node.net-terminal .op-tile {
+    display: none;
+  }
+  .op-node.net-terminal .op-status,
+  .op-node.net-terminal b {
+    grid-column: 1/3;
+    justify-self: center;
+  }
+  .net-dc small {
+    font-size: 0.72rem;
+  }
+  .op-node.net-access .op-tile {
+    width: 24px;
+  }
+  #operations .ophead button[data-action="motion"] span {
+    display: none;
+  }
+  .net-key span {
+    font-size: 0.75rem;
+  }
+  .net-service {
+    gap: 4px;
+  }
+}
