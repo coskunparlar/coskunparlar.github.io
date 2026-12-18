@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <title>ParlarFX</title>
+  <rect width="640" height="640" rx="120" fill="#071329"/>
+  <g transform="translate(-182 -43)">
+    <path fill="#e1e2e6" d="M235 187H504C631 187 631 363 504 363H363L310 524H219L303 300H504C541 300 541 250 504 250H283Z"/>
+    <path fill="#fac34e" d="M577 367L691 221H785L625 423ZM365 539L489 396L538 457L470 539Z"/>
+    <path fill="#ffc34c" d="M474 373Q531 375 564 356L720 539H611Z"/>
+  </g>
+</svg>
