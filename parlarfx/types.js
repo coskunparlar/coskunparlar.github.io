@@ -1,5 +1,1 @@
-export function marginChange(m, buy, lot) {
-    // Margin is rounded per symbol before differencing in the C# host.
-    const cents = (lots) => Math.round(Math.abs(lots) * m.unitMargin * 100 + 1e-7);
-    return (cents(m.net + (buy ? lot : -lot)) - cents(m.net)) / 100;
-}
+export function marginChange(n,t,a){const e=t=>Math.round(Math.abs(t)*n.unitMargin*100+1e-7);return(e(n.net+(t?a:-a))-e(n.net))/100}
