@@ -172,11 +172,16 @@
   .sidebar-role{font-family:var(--font-body);font-size:.86rem;font-weight:600;color:var(--amber-dim);letter-spacing:.01em;margin-top:8px;line-height:1.5}
   .sidebar-bio{font-size:.92rem;line-height:1.75;color:var(--text-dim)}
 
-  .parlarfx-mobile{display:none}
+  .labs-mobile{display:none}
   @media screen and (max-width:980px){
-    .parlarfx-mobile{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;padding:0 15px;color:var(--amber);border:1px solid var(--border-2);border-radius:8px;background:var(--panel);font-size:.95rem;font-weight:600}
-    .parlarfx-mobile svg{width:18px;height:18px}
-    .parlarfx-mobile:hover{border-color:var(--amber)}
+    .labs-mobile{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .labs-mobile a{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;padding:0 15px;color:var(--amber);border:1px solid var(--border-2);border-radius:8px;background:var(--panel);font-size:.95rem;font-weight:600}
+    .labs-mobile svg{width:18px;height:18px;flex:none}
+    .labs-mobile a:hover{border-color:var(--amber)}
+  }
+  @media screen and (max-width:400px){
+    .labs-mobile{gap:8px}
+    .labs-mobile a{padding:0 9px;gap:6px;font-size:.86rem}
   }
   .sidebar-nav{display:flex;flex-direction:column;gap:13px}
   .sidebar-nav a{
@@ -381,12 +386,15 @@
 <div class="sidebar-role" id="sidebar-role">BT Altyapı ve Operasyon Yöneticisi</div>
 </div>
 <p class="sidebar-bio" id="sidebar-bio">Finans, telekomünikasyon ve veri merkezi alanlarında 14 yılı aşkın süredir çalışıyorum. Veri merkezi, bulut ve trading altyapılarının kurulumu, yönetimi ve sürekliliğiyle ilgileniyorum.</p>
+<div class="labs-mobile">
 <a class="parlarfx-mobile" href="parlarfx/"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M5 6v14m7-17v14m7-9v13"/><path fill="var(--panel)" d="M3 10h4v6H3zm7-4h4v6h-4zm7 5h4v7h-4z"/></svg>ParlarFX</a>
+<a href="infra-lab.html"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Infrastructure Lab</a>
+</div>
 <nav class="sidebar-nav" id="sidebar-nav">
 <a data-target="what-i-do" href="#what-i-do"><span id="nav-1">Ne Yapıyorum</span></a>
 <a data-target="experience" href="#experience"><span id="nav-2">Deneyim</span></a>
 <a class="external-link" href="parlarfx/"><span id="nav-parlarfx">ParlarFX</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
-<a class="external-link" href="notes.html"><span id="nav-4">Teknik Notlar</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
+<a class="external-link" href="infra-lab.html"><span id="nav-4">Infrastructure Lab</span><svg aria-hidden="true" class="external-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a>
 <a data-target="education" href="#education"><span id="nav-5">Eğitim</span></a>
 <a data-target="connect" href="#connect"><span id="nav-6">Bağlantılar</span></a>
 </nav>
@@ -645,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ],
         "connectTitle": "Bağlantılar",
         "connectLine": "",
-        "notesLinkText": "Teknik Notlar"
+        "labLinkText": "Infrastructure Lab"
     },
     "en": {
         "langBtn": "TR",
@@ -846,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ],
         "connectTitle": "Connect",
         "connectLine": "",
-        "notesLinkText": "Technical Notes"
+        "labLinkText": "Infrastructure Lab"
     }
 };
 
@@ -1006,7 +1014,7 @@ document.addEventListener('DOMContentLoaded', () => {
     els.sidebarBio.textContent = d.sidebarBio;
     els.nav1.textContent = d.navLabels[0];
     els.nav2.textContent = d.navLabels[1];
-    els.nav4.textContent = d.notesLinkText;
+    els.nav4.textContent = d.labLinkText;
     els.nav5.textContent = d.navLabels[2];
     els.nav6.textContent = d.navLabels[3];
 
@@ -1122,7 +1130,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cmds.push({ label:'LinkedIn', icon:'link', tag:'↗', action:()=>{ window.open('https://www.linkedin.com/in/coskun-parlar-3490c/', '_blank', 'noopener'); }});
       cmds.push({ label:'GitHub', icon:'link', tag:'↗', action:()=>{ window.open('https://github.com/coskunparlar', '_blank', 'noopener'); }});
       cmds.push({ label: 'ParlarFX', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'parlarfx/'; }});
-      cmds.push({ label: currentLang==='tr' ? 'Teknik Notlar' : 'Technical Notes', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'notes.html'; }});
+      cmds.push({ label: 'Infrastructure Lab', icon:'doc', tag:'↗', action:()=>{ window.location.href = 'infra-lab.html'; }});
       cmds.push({ label: currentLang==='tr' ? 'PDF olarak yazdır' : 'Print as PDF', icon:'print', tag: MOD + 'P', action: handlePrint });
       return cmds;
     }
